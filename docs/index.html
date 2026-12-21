@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process First · fix the process before you automate it</title>
+<meta name="description" content="One invoice process handled three ways: by hand, automated as it is, and fixed then automated. Ask the staff, repair the broken steps, then let it run. A working showcase with a 3D view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+<div class="brand"><h1>Process First</h1><span>A fix-it-before-you-automate showcase by Natalie Cheong · sample company, sample data</span></div>
+</div><div class="banner"><div id="banner"></div></div></header>
+<section class="toolbar" aria-label="Try it">
+<div class="rowx"><h2>Run the month</h2>
+<button type="button" class="playbtn" id="run">Run this month’s invoices</button>
+<button type="button" class="ghost" id="away" aria-pressed="false">The clerk is at work this month</button>
+<button type="button" class="ghost" id="restart">Start again</button>
+<span class="clock found" id="found"></span></div>
+<div class="note-box" id="note" aria-live="polite"></div>
+</section>
+<main class="wrap">
+<div class="top2">
+<section class="stage" aria-label="Live view of invoices in three lanes">
+<canvas id="scene" role="img" aria-label="Three-dimensional view of invoices moving through a check step in three lanes. By hand, work is slow and a person catches the wrong ones. Automated as it is, work is fast and the wrong ones are paid. Fixed and then automated, work is fast and written rules catch the wrong ones that have been repaired."></canvas>
+<div class="legend"><div><span><i style="background:#2FD9FF"></i>Correct invoice</span><span><i style="background:#FF4FD8"></i>Wrong invoice</span><span><i style="border:2px solid #EAF6FF"></i>A person’s check</span><span><i style="border:2px solid #9D7BFF"></i>A written rule</span><span>Drag to rotate</span></div></div>
+</section>
+<div class="side">
+<section class="card"><div class="head"><h2>Result of the run</h2><span>Simulated on sample data</span></div>
+<div class="tbl"><table class="inv" style="min-width:0"><thead><tr><th scope="col" style="width:32%">How it was handled</th><th scope="col" style="width:12%">Invoices</th><th scope="col" style="width:20%">Time</th><th scope="col" style="width:10%">Held</th><th scope="col" style="width:26%">Wrong paid</th></tr></thead><tbody id="results"></tbody></table></div></section>
+</div>
+</div>
+<div class="three">
+<section class="card"><div class="head"><h2>1. Ask the staff</h2><span>Three questions to ask first</span></div><ul class="plain" id="questions"></ul></section>
+<section class="card"><div class="head"><h2>2. Repair what you find</h2><span>Fix the step, write the rule, make the data agree</span></div><ul class="plain" id="findings"></ul></section>
+<section class="card"><div class="head"><h2>3. The written process</h2><span id="doc-sub"></span></div><ol class="doc" id="doc"></ol></section>
+</div>
+</main>
+<p class="foot">The company, its invoices and all figures are sample data. Companion to the post <a href="https://www.nataliecheong.com/blog/fix-the-process-first">AI will not fix a broken process. It will run it faster.</a></p>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
