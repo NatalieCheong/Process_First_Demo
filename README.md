@@ -4,6 +4,8 @@ A working showcase of what happens when you automate a process that only works b
 to repair first. It is the companion project to the blog post
 [AI will not fix a broken process. It will run it faster.](https://www.nataliecheong.com/blog/fix-the-process-first)
 
+**[Try the live demo](https://nataliecheong.github.io/Process_First_Demo/)** in your browser. It runs as a scripted demo; the real invoices, checks and repairs run when you start the Python server.
+
 ![Invoices moving through three lanes in a 3D view. By hand, a person slowly catches the wrong ones. Automated as it is, the wrong ones are paid quickly. After the broken steps are repaired, the automated lane holds every wrong invoice at the same speed.](docs/demo.gif)
 
 The recording, sped up, shows one month of invoices run twice:
@@ -57,7 +59,7 @@ pays no wrong invoice at the same speed as the second.
 
 ![The system screen: run the month, the 3D view of three lanes, the result table, the three questions, the repairs and the written process.](docs/screenshot.png)
 
-- **Run the month.** Runs the 40 invoices through all three lanes. A switch sets whether the clerk is at work or away.
+- **Run the month.** Runs the 40 invoices through all three lanes. A switch sets whether the clerk is at work or away. The month also runs again by itself after each repair and each time you change the switch, so the view always shows the effect of what you just did.
 - **3D view.** Cyan dots are correct invoices and pink dots are wrong ones. Held invoices leave the lane at the check. Drag to rotate.
 - **Result of the run.** Invoices handled, time, held and wrong paid for each lane.
 - **Ask the staff.** The three questions, each with a button to ask the clerk.
@@ -76,8 +78,9 @@ python -m process_first.server
 
 Open http://127.0.0.1:8000.
 
-The `docs/` folder also works as a static site with no backend (for example on GitHub Pages). In that case the
-page says so and follows a script in the browser.
+The `docs/` folder also works as a static site with no backend, which is how the
+[live demo](https://nataliecheong.github.io/Process_First_Demo/) is served. In that case the page says so and
+follows a script in the browser.
 
 ## Tests
 

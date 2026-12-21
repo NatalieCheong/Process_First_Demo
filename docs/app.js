@@ -62,15 +62,20 @@ function render(){sync();const fixed=S.findings.filter(f=>f.fixed).length,all=S.
   S.lanes.forEach((r,l)=>{const tr=el('tr'),th=el('th');th.scope='row';th.appendChild(el('b','',r.name));th.appendChild(el('span','sub',r.how));tr.appendChild(th);
     const d=!busy&&S.last&&S.last[l];[d?String(d.handled):'\u2013',d?d.time:'\u2013',d?String(d.held):'\u2013'].forEach(v=>tr.appendChild(el('td','',v)));
     const td=el('td');if(d){td.appendChild(el('span','chip '+(d.wrong_paid?'bad':'ran'),d.wrong_paid?d.wrong_paid+' wrong paid':'None'));if(d.wrong_paid)td.appendChild(el('span','sub','Invoices worth '+money(d.wrong_value)))}else td.textContent='\u2013';tr.appendChild(td);tb.appendChild(tr)})}
-async function go(path,body){if(busy)return;let next;
-  try{next=await api(path,body)}catch(e){say({text:e.message,warn:true});return}
-  S=next;
-  if(path!=='run'){if(path!=='ask')scene.clear();say(S.note);render();return}
-  busy=true;render();say({text:'Running '+S.total+' invoices through all three. '+S.wrong+' of them are wrong in some way.'});
-  const speeds=[0.16,0.6,0.6],gaps=[0.32,0.09,0.09],items=[];
+function play(){busy=true;render();
+  const speeds=[0.22,0.6,0.6],gaps=[0.2,0.09,0.09],items=[];
   S.last.forEach((lane,l)=>lane.items.forEach((it,n)=>items.push({lane:l,wrong:it.wrong,caught:it.caught,at:n*gaps[l],speed:speeds[l]})));
   scene.play(items);
   setTimeout(()=>{busy=false;say(S.note);render()},RM.matches?50:(S.total*gaps[0]+2/speeds[0])*1000+400)}
+/* Every change that affects the outcome runs the month again, so the view always shows the result of what you just did. */
+async function go(path,body){if(busy)return;let next,first=null;
+  try{next=await api(path,body);
+    if(path==='repair'||path==='away'||path==='reset'){first=next.note;if(path!=='reset')next=await api('run')}
+  }catch(e){say({text:e.message,warn:true});return}
+  S=next;
+  if(path==='ask'||path==='reset'){if(path==='reset')scene.clear();say(S.note);render();return}
+  say({text:(first?first.text+' ':'')+'Running '+S.total+' invoices through all three lanes'+(first?' again to show the effect.':'. '+S.wrong+' of them are wrong in some way.')});
+  play()}
 $('run').onclick=()=>go('run');$('away').onclick=()=>go('away',{away:!S.away});$('restart').onclick=()=>go('reset');
 fetch('api/status').then(r=>r.ok?r.json():Promise.reject()).then(s=>{live=true;S=s}).catch(()=>{S=local('status')}).then(()=>{say(S.note||{text:'Start by running the month, or by asking the clerk the three questions.'});render()});
 })();
